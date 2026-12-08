@@ -1,0 +1,30 @@
+GIMNASIO EN LA NUBE (RoFac v1.0) - NOTAS PARA RODRIGO
+=====================================================
+Qué es: el mismo Sistema Gimnasio de PC (mismas pantallas, mismas reglas) pero que funciona en el
+navegador y guarda en Firebase. No necesita PC prendida ni servidor pago.
+
+Carpetas:
+ index.html        el sistema
+ acceso.html       pantalla de acceso por DNI (tablet de la puerta)
+ rutinas.html      pantalla de rutinas para alumnos
+ nube/config.js    <- LO ÚNICO QUE SE CAMBIA POR CADA GIMNASIO (ver GUIA_FIREBASE.txt)
+ nube/*.js         el "servidor" (traducción de app.py/logic.py/caja.py) y la conexión con la nube
+ static/           las pantallas (las mismas del programa de PC, con pocos cambios)
+ lib/              base de datos dentro del navegador (sql.js)
+ firestore.rules   reglas de seguridad para pegar en Firebase
+ sw.js             guarda el programa en el equipo (abre rápido y sin internet se puede mirar)
+
+Cómo guarda: cada equipo tiene una copia de la base. Cada vez que se guarda algo, se sube a Firebase
+en una sola operación; si otro equipo guardó algo justo antes, primero se baja lo nuevo y se reintenta.
+Los demás equipos se enteran solos y bajan sólo lo que cambió.
+
+Modo prueba: si nube/config.js dice apiKey: 'PEGAR_AQUI', funciona sin Firebase, sólo en ese
+navegador (sirve para mostrarlo o probarlo). Aparece un cartel amarillo "MODO PRUEBA".
+
+Licencia: igual que el de PC (clave GYM-...). El "código de equipo" es el código del gimnasio que
+aparece en Configuración: vale para todos los equipos. Se genera con la opción 1 del generador.
+
+Versión nueva: subir los archivos al repositorio sin pisar nube/config.js. Si se cambian archivos,
+subir también sw.js con la VERSION cambiada (así los celulares toman lo nuevo).
+
+Compra/Venta: módulo extra. Se habilita poniendo moduloVentas: true en nube/config.js.

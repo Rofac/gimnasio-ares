@@ -1,0 +1,63 @@
+GIMNASIO EN LA NUBE - CÓMO PREPARARLO PARA UN GIMNASIO NUEVO (para Rodrigo)
+===========================================================================
+Se hace UNA vez por cada gimnasio (unos 15 minutos). Cada gimnasio tiene su propio
+proyecto de Firebase, así cada uno tiene su propio cupo gratis.
+
+A) CREAR EL PROYECTO EN FIREBASE
+ 1. Entrá a https://console.firebase.google.com con tu Gmail (el de RoFac).
+ 2. "Crear un proyecto" -> nombre: gimnasio-NOMBRE (ej: gimnasio-voltgym) -> Continuar.
+ 3. Google Analytics: desactivalo (no hace falta) -> Crear proyecto.
+
+B) ACTIVAR EL INGRESO CON MAIL Y CONTRASEÑA
+ 4. Menú izquierdo: Compilación (Build) > Authentication > Comenzar.
+ 5. Pestaña "Método de acceso" > "Correo electrónico/contraseña" > Habilitar (sólo el primero) > Guardar.
+    OJO: NO actives Google. Sólo "Correo electrónico/contraseña".
+
+C) CREAR LA BASE DE DATOS
+ 6. Menú izquierdo: Firestore Database > Crear base de datos.
+ 7. Ubicación: southamerica-east1 (San Pablo) -> Siguiente -> "Comenzar en modo de producción" -> Crear.
+ 8. Pestaña "Reglas": borrá todo lo que hay, pegá el contenido del archivo firestore.rules
+    (abrilo con el Bloc de notas, Ctrl+A, Ctrl+C) y tocá "Publicar".
+
+D) SACAR LOS DATOS DE CONEXIÓN
+ 9. Arriba a la izquierda, el engranaje > Configuración del proyecto.
+10. Abajo, "Tus apps" > el ícono </> (Web) > apodo: gimnasio > Registrar app (NO tildes Hosting).
+11. Te muestra un bloque "const firebaseConfig = { apiKey: ..., authDomain: ..., ... }".
+12. Abrí el archivo nube\config.js con el Bloc de notas y copiá cada valor en su lugar:
+       gimnasio: 'voltgym'            <- un nombre corto SIN espacios ni acentos (no lo cambies después)
+       apiKey: '...', authDomain: '...', projectId: '...', storageBucket: '...',
+       messagingSenderId: '...', appId: '...'
+       moduloVentas: false            <- true sólo si pagó Compra/Venta
+    Guardá el archivo.
+
+E) SUBIRLO A INTERNET (GitHub Pages, gratis, igual que la agenda de Mariana)
+13. En GitHub: New repository -> nombre (ej: GimnasioVolt) -> Public -> Create.
+14. "uploading an existing file" -> arrastrá TODO el contenido de la carpeta GimnasioNube
+    (los archivos y las carpetas nube, static, lib, iconos) -> Commit changes.
+15. Settings > Pages > Branch: main / (root) > Save. A los 1-2 minutos queda en:
+       https://TU-USUARIO.github.io/GimnasioVolt/
+16. MUY IMPORTANTE: en Firebase > Authentication > Configuración (Settings) > Dominios autorizados >
+    "Agregar dominio" -> TU-USUARIO.github.io  (sin https ni barra). Si no, no deja entrar.
+
+F) PRIMERA VEZ CON EL CLIENTE
+17. Abrí la dirección. Como es la primera vez, aparece "Creá la cuenta del gimnasio":
+    nombre del gimnasio, nombre del dueño, SU mail y una contraseña (6 o más). Eso lo hace el dueño.
+18. Acepta los términos y ya está adentro. Tiene 30 días de prueba.
+19. Usuarios para empleados: Datos > Usuarios > Nuevo usuario (usuario sin espacios, ej: recepcion).
+20. Si ya usaba el programa de PC: Alumnos > Importar alumnos > "Pasar todo desde el programa de PC"
+    (con el archivo gimnasio.db de la PC). Se hace con el gimnasio todavía vacío.
+
+G) LICENCIA
+21. En Datos > Configuración > Licencia aparece el "Código del gimnasio" (ej: 6537-3198-EFEF).
+22. En tu PC: generar_licencia.py -> opción 1 (Gimnasio) -> nombre del gimnasio EXACTO como figura
+    en Configuración -> el código del gimnasio -> vencimiento. Le pasás la clave y la pega ahí.
+    La misma clave sirve para todos los equipos (tablet, celulares, notebook).
+
+H) ACTUALIZAR EL PROGRAMA MÁS ADELANTE
+23. Cuando te mande una versión nueva: subí los archivos nuevos al mismo repositorio
+    (NO reemplaces nube/config.js: ese es el de cada gimnasio). Los datos no se tocan: están en Firebase.
+
+CUPO GRATIS (plan Spark, sin tarjeta): 50.000 lecturas y 20.000 escrituras por día, 1 GB de datos.
+Un gimnasio de 500 alumnos usa una pequeña parte. Si alguna vez se pasara, la nube se frena hasta
+la medianoche de EE.UU. (no cobra nada, porque no tiene tarjeta). El uso se ve en
+Firestore Database > Uso.

@@ -1,0 +1,60 @@
+/* Apariencia (botón de la paleta arriba del menú, o Datos > Configuración). Se guarda en cada navegador (cada PC y cada celular pueden tener la suya).
+   html[data-pal]   = color · html[data-letra] = tipo de letra · html[data-tam] = tamaño de letra */
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.woff") format("woff"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.woff") format("woff"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Variable.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+/* ---------- colores (los colores de estado: verde = al día, rojo = vencido, naranja = por vencer, quedan siempre igual) */
+:root[data-pal="rojo"]    { --side1:#2a1215; --side2:#b3262e; --side-mid:#6e1a20; --top:#a8222a; --top2:#d63a3a; --pri:#cc3035; --pri-rgb:204,48,53; --act:#ffb3b3; --side-sub:#f0c4c4; --side-txt:#fff0f0; }
+:root[data-pal="naranja"] { --side1:#3a1f0c; --side2:#d9691a; --side-mid:#87420f; --top:#c95f12; --top2:#ec7a1c; --pri:#dd6c15; --pri-rgb:221,108,21; --act:#ffd2a8; --side-sub:#f2d0b4; --side-txt:#fff5ec; }
+:root[data-pal="verde"]   { --side1:#0d2d22; --side2:#1f8f5c; --side-mid:#155a3d; --top:#16784c; --top2:#1f9d63; --pri:#188a55; --pri-rgb:24,138,85; --act:#a9f0cc; --side-sub:#bfe5d2; --side-txt:#effcf5; }
+:root[data-pal="violeta"] { --side1:#24164a; --side2:#7b4fd0; --side-mid:#4a2f8c; --top:#5b39b0; --top2:#7b4fd0; --pri:#6d44c4; --pri-rgb:109,68,196; --act:#d9c6ff; --side-sub:#d3c6ef; --side-txt:#f5f0ff; }
+:root[data-pal="negro"]   { --side1:#121417; --side2:#3a414b; --side-mid:#22262c; --top:#1d2025; --top2:#3a414b; --pri:#3f4a59; --pri-rgb:63,74,89; --act:#e5e9ef; --side-sub:#c3cad3; --side-txt:#f3f5f8; }
+:root[data-pal="rojo"]:not([data-theme="dark"])    { --bg:#f8f0f0; }
+:root[data-pal="naranja"]:not([data-theme="dark"]) { --bg:#faf3ec; }
+:root[data-pal="verde"]:not([data-theme="dark"])   { --bg:#eef6f2; }
+:root[data-pal="violeta"]:not([data-theme="dark"]) { --bg:#f3f0fa; }
+:root[data-pal="negro"]:not([data-theme="dark"])   { --bg:#f1f3f5; }
+/* en modo oscuro el color principal se aclara un poco para que se lea sobre fondo oscuro */
+:root[data-theme="dark"][data-pal="rojo"]    { --pri:#ec5c5c; --pri-rgb:236,92,92; }
+:root[data-theme="dark"][data-pal="naranja"] { --pri:#f2903f; --pri-rgb:242,144,63; }
+:root[data-theme="dark"][data-pal="verde"]   { --pri:#3cc184; --pri-rgb:60,193,132; }
+:root[data-theme="dark"][data-pal="violeta"] { --pri:#a07ae6; --pri-rgb:160,122,230; }
+:root[data-theme="dark"][data-pal="negro"]   { --pri:#8c98a8; --pri-rgb:140,152,168; }
+:root[data-pal] .mi.act { box-shadow: inset 3px 0 0 var(--act); }
+:root[data-pal] .barras div { background: linear-gradient(180deg, rgba(var(--pri-rgb), .65), var(--pri)); }
+:root[data-pal] .hbar { background: linear-gradient(90deg, rgba(var(--pri-rgb), .65), var(--pri)); }
+
+/* ---------- tipo de letra */
+:root[data-letra="redondeada"] body, :root[data-letra="redondeada"] button, :root[data-letra="redondeada"] input,
+:root[data-letra="redondeada"] select, :root[data-letra="redondeada"] textarea { font-family: "Poppins", system-ui, sans-serif; }
+:root[data-letra="elegante"] body, :root[data-letra="elegante"] button, :root[data-letra="elegante"] input,
+:root[data-letra="elegante"] select, :root[data-letra="elegante"] textarea { font-family: "Lora", Georgia, serif; }
+
+/* ---------- tamaño de letra (la impresión sale siempre igual) */
+:root[data-tam="grande"] { zoom: 1.1; }
+:root[data-tam="muy"]    { zoom: 1.2; }
+@media print { :root[data-tam] { zoom: 1; } }
+
+/* ---------- tarjeta de Configuración */
+.ap-fila { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.ap-color { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 74px; padding: 8px 4px; border: 2px solid var(--borde); border-radius: 12px;
+  background: var(--card); color: var(--txt); cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; }
+.ap-color i { display: block; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.ap-color.act, .ap-op.act { border-color: var(--pri); box-shadow: inset 0 0 0 2px var(--pri); }
+.ap-op { flex: 1 1 0; min-width: 0; padding: 10px 4px; border: 2px solid var(--borde); border-radius: 12px; background: var(--card); color: var(--txt); cursor: pointer; text-align: center; }
+.ap-op b { display: block; font-size: 15px; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ap-op small { color: var(--txt2); font-size: 11.5px; white-space: nowrap; }
+
+.ap-fila { max-width: 640px; }
+
+/* con el menú achicado (o pantalla chica) los tres botones van uno abajo del otro */
+body.mini #side .herr { flex-direction: column; }
+@media (max-width: 900px) { #side .herr { flex-direction: column; } }
+
+/* ---------- logo del gimnasio */
+#side .logo.con-img { padding: 3px; overflow: hidden; }
+#side .logo.con-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block; }
+.logo-prev { width: 96px; height: 96px; flex: none; border-radius: 50%; background: #fff; border: 1px solid var(--borde); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; font-weight: 900; font-style: italic; font-size: 26px; color: #1f2a5c; box-shadow: var(--sombra); }
+.logo-prev img { width: 100%; height: 100%; object-fit: contain; }

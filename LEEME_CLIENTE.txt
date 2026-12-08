@@ -1,0 +1,37 @@
+SISTEMA DE GESTIÓN PARA GIMNASIOS - VERSIÓN EN LA NUBE
+=======================================================
+Entrás desde cualquier lado: la tablet de la recepción, tu celular o la notebook.
+Lo que se guarda en un equipo lo ven todos al instante.
+
+ENTRAR
+ - Abrí la dirección que te pasamos (conviene agregarla a la pantalla de inicio, ver abajo).
+ - Dueño: entrás con tu MAIL y tu contraseña.
+ - Empleados: entran con el USUARIO y la contraseña que les creó el administrador.
+ - ¿Te olvidaste la contraseña? En el ingreso tocá "¿Olvidaste la contraseña?":
+     · si entrás con mail, te llega un mail para poner una nueva (mirá en Spam);
+     · si entrás con usuario, pedile al administrador una contraseña nueva.
+
+PONERLO COMO APLICACIÓN
+ - iPhone / iPad (Safari): botón Compartir (cuadrado con flecha) > "Agregar a inicio".
+ - Android (Chrome): los tres puntitos > "Agregar a la pantalla principal" (o "Instalar app").
+ - Notebook (Chrome o Edge): el ícono de instalar en la barra de direcciones.
+
+PANTALLA DE ACCESO (tablet en la puerta)
+ - En la tablet: entrá con un usuario que tenga permiso de Asistencias y tocá "Pantalla Acceso".
+ - Los alumnos ponen su DNI o N° de socio. Queda abierta todo el día (no se cierra sola).
+
+SIN INTERNET
+ - Se puede mirar lo último que bajó ese equipo, pero NO se puede guardar (cobrar, cargar, etc.).
+   Cuando vuelve internet, se sigue normal.
+
+COPIA DE SEGURIDAD
+ - Los datos están en la nube. Igual conviene, una vez por mes: Datos > Configuración >
+   "Descargar copia de la base de datos" y guardarla en un pendrive o mandártela por mail.
+
+EMPLEADOS QUE SE VAN
+ - Datos > Usuarios > Modificar > destildar "Usuario activo". Desde ese momento no puede entrar
+   desde ningún equipo.
+
+USO
+ - Todo lo demás funciona igual que el programa de PC: alumnos, cuotas, caja, profesores,
+   rutinas, informes, avisos por WhatsApp, puntos y turnos.

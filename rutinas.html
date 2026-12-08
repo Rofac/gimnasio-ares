@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="static/gimnasio.ico"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutinas</title>
+<style>
+  :root { --osc:#10173a; --med:#2a3a86; --claro:#7fb2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:"Segoe UI", system-ui, Arial, sans-serif; background:radial-gradient(circle at 80% 0%, var(--med), var(--osc) 70%); color:#fff; padding:24px 30px; }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  h1 { margin:0; font-size:28px; } .sp { flex:1; }
+  input { font-size:26px; padding:10px 16px; border-radius:12px; border:2px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff; width:300px; text-align:center; letter-spacing:2px; }
+  button { font-size:20px; padding:12px 24px; border:0; border-radius:12px; background:#22a35a; color:#fff; font-weight:800; cursor:pointer; }
+  #out { margin-top:10px; }
+  .tit { font-size:34px; font-weight:800; } .sub { opacity:.75; font-size:18px; margin-bottom:18px; }
+  .dias { display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:18px; }
+  .dia { background:rgba(255,255,255,.08); border-radius:18px; padding:16px 18px; }
+  .dia h2 { margin:0 0 10px; color:var(--claro); font-size:22px; }
+  header .logo { width:56px; height:56px; border-radius:50%; background:#fff; object-fit:contain; padding:3px; }
+  table { width:100%; border-collapse:collapse; font-size:18px; }
+  th { text-align:left; font-size:13px; opacity:.7; text-transform:uppercase; padding:4px 6px; } td { padding:8px 6px; border-top:1px solid rgba(255,255,255,.1); }
+  td.e { font-weight:700; } .n { opacity:.7; font-size:14px; }
+  .msg { font-size:22px; opacity:.8; text-align:center; margin-top:80px; } .err { color:#ff9aa5; }
+</style></head>
+<body>
+<header><img class="logo" id="logoGym" alt="" style="display:none"><h1><span id="nomGym"></span> · Mi rutina</h1><div class="sp"></div>
+  <input id="doc" placeholder="Tu DNI" inputmode="numeric" autocomplete="off" autofocus><button id="ver">VER</button></header>
+<div id="out"><div class="msg">Escribí tu DNI o N° de socio para ver tu rutina</div></div>
+<script src="nube/marca.js"></script><script src="nube/config.js"></script><script src="lib/sql-wasm.js"></script>
+<script src="nube/ed25519.js"></script><script src="nube/motor.js"></script><script src="nube/servidor.js"></script><script src="nube/informes_srv.js"></script>
+<script src="nube/plantillas.js"></script><script src="nube/entrar.js"></script><script src="nube/kiosco.js"></script>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let t;
+async function ver() {
+  const d = document.getElementById('doc').value.trim(); if (!d) return;
+  document.getElementById('doc').value = '';
+  const r = await fetch('/api/rutina-por-documento?doc=' + encodeURIComponent(d));
+  if (r.status === 401) { NUBE.salir(); return; }
+  const j = await r.json();
+  const out = document.getElementById('out');
+  if (!r.ok) { out.innerHTML = `<div class="msg err">${esc(j.error)}</div>`; }
+  else {
+    const dias = {};
+    j.ejercicios.forEach(e => (dias[e.dia] = dias[e.dia] || []).push(e));
+    out.innerHTML = `<div class="tit">${esc(j.alumno)}</div><div class="sub">${esc(j.rutina.nombre)}${j.rutina.objetivo ? ' · ' + esc(j.rutina.objetivo) : ''}${j.rutina.observaciones ? ' · ' + esc(j.rutina.observaciones) : ''}</div>
+      <div class="dias">${Object.entries(dias).map(([dia, ej]) => `<div class="dia"><h2>${esc(dia)}</h2><table><tr><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Carga</th><th>Desc.</th></tr>
+      ${ej.map(e => `<tr><td class="e">${esc(e.ejercicio)}${e.notas ? `<div class="n">${esc(e.notas)}</div>` : ''}</td><td>${esc(e.series)}</td><td>${esc(e.repeticiones)}</td><td>${esc(e.carga)}</td><td>${esc(e.descanso)}</td></tr>`).join('')}
+      </table></div>`).join('')}</div>`;
+  }
+  clearTimeout(t);
+  t = setTimeout(() => out.innerHTML = '<div class="msg">Escribí tu DNI o N° de socio para ver tu rutina</div>', 90000);
+}
+document.getElementById('ver').onclick = ver;
+document.getElementById('doc').onkeydown = e => { if (e.key === 'Enter') ver(); };
+</script>
+</body></html>
