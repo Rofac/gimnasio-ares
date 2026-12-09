@@ -1,6 +1,6 @@
 /* Guarda el programa en el equipo: abre rápido y, sin internet, se puede mirar lo último que bajó.
    Al actualizar el programa, cambiar VERSION (así todos los equipos toman los archivos nuevos). */
-const VERSION = 'gym-nube-1.0.0';
+const VERSION = 'gym-nube-1.0.1';
 const ARCHIVOS = [
     'acceso.html',
     'iconos/icono-180.png',
@@ -35,7 +35,7 @@ const ARCHIVOS = [
     'static/legal.js',
     'static/modulos.js',
 ];
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);

@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gimnasio">
 <title>Gimnasio - Gestión</title>
-<link rel="stylesheet" href="static/estilo.css?v=1.0.0">
-<link rel="stylesheet" href="static/apariencia.css?v=1.0.0">
+<link rel="stylesheet" href="static/estilo.css?v=1.0.1">
+<link rel="stylesheet" href="static/apariencia.css?v=1.0.1">
 <script>try { if (localStorage.getItem('tema') === 'dark') document.documentElement.dataset.theme = 'dark'; if (localStorage.getItem('mini') === '1') document.documentElement.classList.add('mini-pre'); } catch (e) {}
 try { const a = JSON.parse(localStorage.getItem('rofac_gym_apariencia') || '{}'), h = document.documentElement;
   if (a.letra && a.letra !== 'clasica') h.dataset.letra = a.letra; if (a.tam && a.tam !== 'normal') h.dataset.tam = a.tam; } catch (e) {}</script>
@@ -32,6 +32,7 @@ try { const a = JSON.parse(localStorage.getItem('rofac_gym_apariencia') || '{}')
   </aside>
   <div id="cuerpo">
     <header id="top">
+      <button class="tb" id="btnMenuMov" title="Menú" aria-label="Menú"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="tit" id="topTit">Gestión del gimnasio</div>
       <div class="sp"></div>
       <span class="cajab" id="cajaBadge" title="Ir a Caja">CAJA</span>
@@ -44,26 +45,27 @@ try { const a = JSON.parse(localStorage.getItem('rofac_gym_apariencia') || '{}')
     <main id="main"></main>
   </div>
 </div>
+<div id="velo"></div>
 <div id="flyout"></div>
 <div id="notifs"></div>
 <div id="toast"></div>
 <div id="pieImpresion"></div>
-<script src="nube/marca.js?v=1.0.0"></script>
-<script src="nube/config.js?v=1.0.0"></script>
+<script src="nube/marca.js?v=1.0.1"></script>
+<script src="nube/config.js?v=1.0.1"></script>
 <script src="lib/sql-wasm.js"></script>
-<script src="nube/ed25519.js?v=1.0.0"></script>
-<script src="nube/motor.js?v=1.0.0"></script>
-<script src="nube/servidor.js?v=1.0.0"></script>
-<script src="nube/informes_srv.js?v=1.0.0"></script>
-<script src="nube/plantillas.js?v=1.0.0"></script>
-<script src="nube/importar_pc.js?v=1.0.0"></script>
-<script src="nube/entrar.js?v=1.0.0"></script>
-<script src="static/legal.js?v=1.0.0"></script>
-<script src="static/app.js?v=1.0.0"></script>
-<script src="static/apariencia.js?v=1.0.0"></script>
-<script src="static/alumnos.js?v=1.0.0"></script>
-<script src="static/modulos.js?v=1.0.0"></script>
-<script src="static/informes.js?v=1.0.0"></script>
+<script src="nube/ed25519.js?v=1.0.1"></script>
+<script src="nube/motor.js?v=1.0.1"></script>
+<script src="nube/servidor.js?v=1.0.1"></script>
+<script src="nube/informes_srv.js?v=1.0.1"></script>
+<script src="nube/plantillas.js?v=1.0.1"></script>
+<script src="nube/importar_pc.js?v=1.0.1"></script>
+<script src="nube/entrar.js?v=1.0.1"></script>
+<script src="static/legal.js?v=1.0.1"></script>
+<script src="static/app.js?v=1.0.1"></script>
+<script src="static/apariencia.js?v=1.0.1"></script>
+<script src="static/alumnos.js?v=1.0.1"></script>
+<script src="static/modulos.js?v=1.0.1"></script>
+<script src="static/informes.js?v=1.0.1"></script>
 <script>
   document.getElementById('firmaSw').title = MARCA_TEXTO; document.querySelector('#firmaSw .fs-larga').textContent = MARCA_TEXTO;
   document.getElementById('pieImpresion').textContent = 'Sistema de gestión ' + MARCA_TEXTO;

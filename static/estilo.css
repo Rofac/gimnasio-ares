@@ -228,14 +228,66 @@ table.calor th { font-size:11px; color:var(--txt2); padding:2px 4px; }
 .ac-list { position:absolute; background:var(--card); border:1px solid var(--borde); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.18); z-index:150; max-height:260px; overflow:auto; }
 .ac-list div { padding:8px 12px; cursor:pointer; } .ac-list div:hover, .ac-list div.sel { background:var(--card2); }
 
+#top #btnMenuMov, #velo { display:none; }
 @media (max-width: 900px) {
+  /* menú: cajón que entra desde la izquierda (botón ☰), con los nombres y submenús adentro */
+  #side { position:fixed; left:0; top:0; bottom:0; z-index:60; width:272px !important; transform:translateX(-104%); transition:transform .22s ease;
+    box-shadow:6px 0 28px rgba(0,0,0,.35); overflow-y:auto; }
+  body.menu-abierto #side { transform:none; }
+  body.menu-abierto #velo { display:block; position:fixed; inset:0; background:rgba(8,12,30,.5); z-index:55; }
+  #side .mi span, #side .mi .flecha, #side .gymnom, body.mini #side .mi span, body.mini #side .mi .flecha, body.mini #side .gymnom { display:inline; }
+  #side .mi, body.mini #side .mi { justify-content:flex-start; padding:11px 14px; font-size:15px; }
+  #side .mi.abierto .flecha { transform:rotate(90deg); }
+  #side nav { padding:6px 8px 20px; }
+  #side .logo, body.mini #side .logo { width:64px; height:64px; font-size:20px; }
+  #side .herr { flex-direction:row !important; }
+  #side .firma-sw .fs-larga, body.mini #side .firma-sw .fs-larga { display:inline; } #side .firma-sw .fs-corta { display:none !important; }
+  #btnMini { display:none !important; }
+  #side .subm { margin:0 0 6px 14px; padding:2px 0 4px 10px; border-left:2px solid rgba(255,255,255,.18); }
+  #side .subm .fi { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; cursor:pointer; font-size:14px; color:var(--side-txt); }
+  #side .subm .fi:active, #side .subm .fi:hover { background:rgba(255,255,255,.12); }
+  #side .subm .fi svg.i { width:17px; height:17px; opacity:.85; }
+  #side .subm .fs { color:#9fd0ff; font-weight:800; font-size:11px; letter-spacing:.6px; padding:8px 10px 2px; text-transform:uppercase; }
+  #side .subm hr { border:0; border-top:1px solid rgba(255,255,255,.12); margin:4px 0; }
+  #flyout { display:none !important; }
+  /* barra de arriba compacta */
+  #top #btnMenuMov { display:flex; padding:6px 8px; }
+  #top { padding:0 6px; gap:0; height:52px; position:sticky; top:0; z-index:30; }
+  #top .tit { display:block; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; }
+  #top .lbl, #top .usr, #top .sp { display:none; }
+  #top .tb { padding:7px 7px; }
+  #top .cajab { font-size:11px; padding:3px 8px; }
+  #bannerLic { padding:7px 12px; font-size:12.5px; gap:8px; }
+  /* contenido */
   .cols2 { grid-template-columns:1fr; } .g2, .g3 { grid-template-columns:1fr; }
-  #side { width:60px; } #side .mi span, #side .mi .flecha, #side .mi .candado, #side .gymnom { display:none; }
-  #side .firma-sw .fs-larga { display:none; } #side .firma-sw .fs-corta { display:inline; }
-  #side .mi { padding:10px; justify-content:center; } #side nav { padding:6px 4px 20px; }
-  #top { padding:0 8px; gap:2px; } #top .tit, #top .lbl { display:none; } #top .sp { flex:1; }
-  .ph h1 { font-size:22px; } .ph .der { margin-left:0; } .modal .mb { padding:14px; } #side .logo { width:44px; height:44px; font-size:14px; }
-  #main { padding:14px; } .buscador input { width:100%; } .agenda { grid-template-columns:1fr; }
+  #main { padding:12px; }
+  .ph { margin-bottom:12px; gap:8px; } .ph h1 { font-size:22px; } .ph h1 svg.i { width:24px; height:24px; } .ph .sub { font-size:13.5px; }
+  .ph .der { margin-left:0; width:100%; } .ph .der .btn { flex:1; justify-content:center; }
+  .modal .mb { padding:14px; } .buscador input { width:100%; } .agenda { grid-template-columns:1fr; }
+  .card { padding:14px; border-radius:14px; }
+  /* Principal: sin tarjetas repetidas, números de a dos */
+  .sesion .box-ses, .sesion #boxLic, .info-menu { display:none !important; }
+  .sesion { margin-bottom:12px; } .sesion .box { padding:10px 14px; } .sesion .box span { font-size:14px !important; }
+  .kpis { grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .kpi { padding:10px 12px; border-radius:12px; } .kpi small { font-size:10.5px; letter-spacing:.2px; } .kpi b { font-size:20px; margin-top:2px; }
+  /* listado de alumnos: una tarjeta por alumno */
+  #tAlu thead { display:none; }
+  #tAlu, #tAlu tbody { display:block; width:100%; }
+  #tAlu tr { display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; padding:10px 10px 8px; margin-bottom:10px; border:1px solid var(--borde);
+    border-radius:12px; background:var(--card); box-shadow:var(--sombra); }
+  #tAlu td { border:0 !important; padding:0 !important; background:none !important; }
+  #tAlu td:nth-child(1) { order:1; width:22px; }
+  #tAlu td:nth-child(3) { order:2; flex:0 0 calc(100% - 136px); min-width:0; font-weight:700; font-size:15px; }
+  #tAlu td:nth-child(7) { order:3; flex:0 0 96px; text-align:right; }
+  #tAlu td:nth-child(2) { order:4; margin-left:28px; font-size:12.5px; } #tAlu td:nth-child(2)::before { content:'N° '; }
+  #tAlu td:nth-child(4) { order:5; font-size:12.5px; } #tAlu td:nth-child(4):not(:empty)::before { content:'· DNI '; }
+  #tAlu td:nth-child(5) { order:6; font-size:12.5px; color:var(--txt2); } #tAlu td:nth-child(5)::before { content:'· '; }
+  #tAlu td:nth-child(6) { order:7; font-size:12.5px; color:var(--txt2); } #tAlu td:nth-child(6)::before { content:'· Clases '; }
+  #tAlu td:nth-child(8) { order:8; flex:0 0 100%; margin-top:6px; }
+  #tAlu td:nth-child(8) .acc { justify-content:flex-start; flex-wrap:wrap; gap:6px; }
+  #tAlu td:nth-child(8) .ab { width:40px; height:36px; }
+  #tAlu td.vacio { flex:1; text-align:center; }
+  #tAlu .avatar.chico { width:26px; height:26px; }
 }
 @media print {
   #side, #top, .noprint, .ph .der, .barra-filtro, .pag { display:none !important; }

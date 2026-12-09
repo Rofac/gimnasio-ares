@@ -241,11 +241,29 @@ function pintarMenu() {
     ${m.sub ? ico('der', 'class="i flecha"') : m.off ? ico('lock', 'class="i candado"') : ''}</div>`).join('');
   $$('#menu .mi').forEach(el => el.onclick = e => {
     const m = MENU_VIS[+el.dataset.m];
-    if (!m.sub) { cerrarFly(); return ir(m.id); }
+    if (!m.sub) { cerrarFly(); cerrarMenuMov(); return ir(m.id); }
+    if (esMovil()) { abrirSubMovil(m, el); e.stopPropagation(); return; }
     abrirFly(m, el);
     e.stopPropagation();
   });
 }
+/* celular y tablet: el menú entra desde la izquierda (botón ☰) y los submenús se abren adentro, como acordeón */
+const esMovil = () => matchMedia('(max-width: 900px)').matches;
+const cerrarMenuMov = () => document.body.classList.remove('menu-abierto');
+function abrirSubMovil(m, el) {
+  const ya = el.nextElementSibling && el.nextElementSibling.classList.contains('subm');
+  $$('#menu .subm').forEach(x => x.remove()); $$('#menu .mi.abierto').forEach(x => x.classList.remove('abierto'));
+  if (ya) return;
+  el.classList.add('abierto');
+  el.insertAdjacentHTML('afterend', `<div class="subm">${m.sub.map((s, i) => s.sec ? `<div class="fs">${esc(s.sec)}</div>` : s.hr ? '<hr>'
+    : `<div class="fi" data-i="${i}">${ico(s.i)} <span>${esc(s.t)}</span></div>`).join('')}</div>`);
+  $$('.fi', el.nextElementSibling).forEach(d => d.onclick = ev => { ev.stopPropagation(); cerrarMenuMov(); ir(m.sub[+d.dataset.i].id); });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('btnMenuMov'), v = document.getElementById('velo');
+  if (b) b.onclick = e => { e.stopPropagation(); document.body.classList.toggle('menu-abierto'); };
+  if (v) v.onclick = cerrarMenuMov;
+});
 function abrirFly(m, el) {
   const f = $('#flyout');
   f.innerHTML = `<div class="ft">${esc(m.titulo)}</div>` + m.sub.map((s, i) => s.sec ? `<div class="fs">${ico('peso', 'style="width:14px"')} ${esc(s.sec)}</div>`
@@ -404,11 +422,11 @@ P.principal = async (main) => {
   const dias14 = [...Array(14)].map((_, i) => sumarDias(hoy(), i - 13));
   main.innerHTML = cabecera('home', 'Principal', 'Panel de control') + `
     <div class="sesion">
-      <div class="box">${ico('user', 'style="width:30px;height:30px;color:var(--pri)"')}<div><small>SESIÓN INICIADA</small><b>${esc(ME.nombre.toUpperCase())}</b><span class="tag">${ME.rol === 'ADMIN' ? 'Administrador' : ME.prof ? 'Profesor' : 'Común'}</span></div></div>
+      <div class="box box-ses">${ico('user', 'style="width:30px;height:30px;color:var(--pri)"')}<div><small>SESIÓN INICIADA</small><b>${esc(ME.nombre.toUpperCase())}</b><span class="tag">${ME.rol === 'ADMIN' ? 'Administrador' : ME.prof ? 'Profesor' : 'Común'}</span></div></div>
       ${esAdmin() ? `<div class="box" style="cursor:pointer" id="boxLic">${ico(lic.activa && !lic.por_vencer ? 'okc' : 'alerta', `style="color:${lic.activa && !lic.por_vencer ? 'var(--ok)' : 'var(--naranja)'}"`)}<span style="font-size:15px">${esc(lic.mensaje)}</span></div>` : ''}
       ${puede('asistencias') ? `<div class="box" style="cursor:pointer" id="boxAcc">${ico('puerta', 'style="color:var(--pri)"')}<span style="font-size:15px">Abrir pantalla de acceso</span></div>` : ''}
     </div>
-    <div class="info">${ico('info')} Usá el menú lateral para las opciones de tu perfil. Las estadísticas se actualizan con cada cobro y cada ingreso.</div>
+    <div class="info info-menu">${ico('info')} Usá el menú lateral para las opciones de tu perfil. Las estadísticas se actualizan con cada cobro y cada ingreso.</div>
     <div class="kpis">
       <div class="kpi" data-f="" style="--c:var(--pri)"><small>${ME.prof ? 'Mis alumnos activos' : 'Alumnos activos'}</small><b>${x.activos}</b></div>
       <div class="kpi" data-f="VIGENTE" style="--c:var(--ok)"><small>Al día</small><b>${x.vigentes}</b></div>
