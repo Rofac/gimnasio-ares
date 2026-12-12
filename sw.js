@@ -1,7 +1,7 @@
 /* Guarda el programa en el equipo: abre rápido y, sin internet, se puede mirar lo último que bajó.
    Al actualizar el programa, cambiar VERSION (así todos los equipos toman los archivos nuevos). */
 const PREFIJO = 'gym-nube-ares-';   /* distinto en cada app: en rofac.github.io conviven varias */
-const VERSION = PREFIJO + '1.0.1b';
+const VERSION = PREFIJO + '1.0.1b-copia';
 const VIEJAS = ['gym-nube-1.0.1'];   /* nombres de antes de usar PREFIJO */
 const ARCHIVOS = [
     'acceso.html',
@@ -12,6 +12,7 @@ const ARCHIVOS = [
     'lib/sql-wasm.js',
     'lib/sql-wasm.wasm',
     'manifest.json',
+    'nube/recordatorio.js',
     'nube/config.js',
     'nube/ed25519.js',
     'nube/entrar.js',

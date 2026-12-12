@@ -349,6 +349,7 @@ P.config = async (main) => {
         <button class="btn" type="button" id="cfLogoQ">${ico('trash')} Quitar logo</button></div></div></div></div>
     <div class="card"><h3>Respaldo y seguridad</h3><div class="inl">
       ${esAdmin() ? `<button class="btn pri" onclick="NUBE.descargarCopia()">${ico('bajar')} Descargar copia de la base de datos</button>` : ''}
+      <div id="copiaInfo"></div>
       <button class="btn" id="cfClave">${ico('llave')} Cambiar mi contraseña</button></div>
       <p class="muted">Los datos están en la nube del gimnasio y cada equipo tiene una copia. Igual conviene descargar una copia de vez en cuando (por ejemplo una vez por mes) y guardarla en un pendrive o en el mail. El archivo también se puede abrir con el programa de PC.</p></div>
     <div class="card"><h3>Acerca de</h3>
